@@ -10,7 +10,7 @@ Ship Manager provides three capabilities for plugin development workflows:
 |---------|---------|
 | `/ship` | Stage, commit, pull --rebase, push — fast |
 | `/package` | Audit and prepare a plugin for marketplace submission |
-| `/install-local` | Install the current plugin repo locally (physical copies, not symlinks) |
+| `/install-local` | Install the current plugin repo locally via the marketplace CLI (so it actually loads) |
 
 Plus the `swd` shorthand — append it to any prompt to auto-ship when the task completes.
 

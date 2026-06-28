@@ -43,7 +43,7 @@ Shipped: a1b2c3d feat:add auth flow → main
 ./install.sh
 ```
 
-Copies plugin files to `~/.claude/plugins/local/ship/`, registers in `installed_plugins.json`, and enables in `settings.json`.
+Registers the repo as a directory marketplace (`claude plugin marketplace add`) and installs `ship@ck-shipmanager` via `claude plugin install`. This is the supported path — the CLI copies into the plugin cache and updates the registries so the plugin actually loads. (The old `~/.claude/plugins/local/…` + `@local` scheme is unsupported and fails with "Marketplace local not found".)
 
 Restart Claude Code after installing.
 

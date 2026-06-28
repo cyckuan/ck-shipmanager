@@ -10,7 +10,7 @@
       "name": "ship",
       "source": "./ship-plugin",
       "description": "Ship code changes with a structured git workflow: add, commit, pull --rebase, push. Auto-ship mode ships at end of every response.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "cyckuan"
       },
