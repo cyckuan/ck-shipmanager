@@ -1,0 +1,46 @@
+# agent-card — this project's manifest for the ~/cc foundry.
+# Spec: ~/cc/agent/ck-agent-manager/foundry/schema/agent-card.v1.md
+schema: agent-card/v1
+name: ck-shipmanager
+kind: block
+summary: >-
+  A Claude Code plugin (marketplace ck-shipmanager, plugin "ship") that speeds up
+  shipping code and plugins: a fast add/commit/pull --rebase/push flow, auto-ship via
+  the swd suffix, a release-readiness audit, and local install through the marketplace CLI.
+load_when:
+  - Staging, committing and pushing finished work in one step.
+  - Auto-shipping when a task finishes ("swd" at the end of a prompt, or /ship on).
+  - Auditing a Claude Code plugin before marketplace submission.
+  - Installing or redeploying a local plugin so it actually loads, without the @local scheme.
+keywords: [ship, git, commit, push, rebase, release, package, plugin, install, marketplace, swd]
+provides:
+  - id: ship-changes
+    description: Runs git add, commit, pull --rebase and push, with /ship on and off for auto-ship at the end of each response.
+  - id: auto-ship-on-completion
+    description: A UserPromptSubmit hook detects the swd suffix and a Stop hook ships once the task completes.
+  - id: package-plugin-release
+    description: /package audits a plugin for release, covering lint/format, security, ARCHITECTURE.md, README freshness and token cost.
+  - id: install-local-plugin
+    description: /install-local and the install skill register the repo as a directory marketplace and run claude plugin install.
+requires: []
+interfaces:
+  commands: [/ship, /package, /install-local]
+  skills: [ship, package, install]
+  agents: []
+  mcp: []
+  scripts:
+    - ship-plugin/scripts/swd-detect.sh
+    - ship-plugin/scripts/auto-ship-check.sh
+    - install.sh
+    - uninstall.sh
+  hooks:
+    - UserPromptSubmit (swd-detect.sh)
+    - Stop (auto-ship-check.sh)
+related: [ck-claude, ck-contexttransfer, ck-costmanager, ck-statusline, claude-starter]
+maturity: proven
+status: active
+reusable_candidates:
+  - The install skill as the standard "deploy any local plugin" block for the foundry.
+  - The package audit checklist as a generic plugin release gate, which overlaps claude-starter's plugin-publication-security-policy.
+  - The suffix-triggered one-shot Stop hook (swd) as a generic "do X when done" pattern.
+updated: 2026-11-29
