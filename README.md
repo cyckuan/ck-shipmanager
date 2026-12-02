@@ -26,6 +26,8 @@ Plus the `swd` shorthand — append it to any prompt to auto-ship when the task 
 /install-local     # deploy plugin locally for testing
 ```
 
+Run the tests (hooks, install/uninstall, manifests; offline, temp dirs only): `bash tests/run.sh`
+
 ## Plugin Structure
 
 ```
