@@ -36,7 +36,7 @@ interfaces:
   hooks:
     - UserPromptSubmit (swd-detect.sh)
     - Stop (auto-ship-check.sh)
-related: [ck-claude, ck-contexttransfer, ck-costmanager, ck-statusline, claude-starter]
+related: [ck-contexttransfer, ck-costmanager, ck-statusline, claude-starter]
 maturity: proven
 status: active
 reusable_candidates:
