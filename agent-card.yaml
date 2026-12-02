@@ -1,5 +1,5 @@
 # agent-card — this project's manifest for the ~/cc foundry.
-# Spec: ~/cc/agent/ck-agent-manager/foundry/schema/agent-card.v1.md
+# Spec: ~/cc/agent/agent-gm/foundry/schema/agent-card.v1.md
 schema: agent-card/v1
 name: ck-shipmanager
 kind: block
@@ -43,4 +43,4 @@ reusable_candidates:
   - The install skill as the standard "deploy any local plugin" block for the foundry.
   - The package audit checklist as a generic plugin release gate, which overlaps claude-starter's plugin-publication-security-policy.
   - The suffix-triggered one-shot Stop hook (swd) as a generic "do X when done" pattern.
-updated: 2026-11-29
+updated: 2026-12-02
